@@ -5,6 +5,8 @@
 .DESCRIPTION
     Performs only remote reads (SMB, CIM/DCOM and StdRegProv). No GPO, registry,
     user session, driver, service or machine state changes; no forced reboot.
+    Sample-only checks; not equivalent to full production Verified status.
+    Customize StateRelativePath for your own authorized environment.
     Not a production-deployment script. Requires authorized access.
 .EXAMPLE
     .\Audit-VeyonFleet.ReadOnly.ps1 -ComputerName PC-LAB-01,PC-LAB-02
@@ -13,7 +15,8 @@
 param(
     [Parameter(Mandatory=$true)]
     [ValidateNotNullOrEmpty()]
-    [string[]]$ComputerName
+    [string[]]$ComputerName,
+    [string]$StateRelativePath = 'ExampleOrg\Veyon\Fleet-v1\state.json'
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -31,13 +34,13 @@ foreach ($PC in $ComputerName) {
         Keyboard = ''
         Mouse = ''
         UpperFiltersOK = $false
-        Audit = 'UnreachableOrError'
+        SampleAudit = 'UnreachableOrError'
         Detail = ''
     }
     $session = $null
     try {
         # The example state layout is intentionally limited to the documented Stage field.
-        $statePath = "\\$PC\C$\ProgramData\FM\Veyon\Fleet-v1\state.json"
+        $statePath = "\\$PC\C$\ProgramData\$StateRelativePath"
         if (Test-Path -LiteralPath $statePath -PathType Leaf) {
             $state = Get-Content -LiteralPath $statePath -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
             if ($null -ne $state.PSObject.Properties['Stage']) {
@@ -86,10 +89,10 @@ foreach ($PC in $ComputerName) {
             $result.Keyboard -in @('Stopped','NotInstalled') -and
             $result.Mouse -in @('Stopped','NotInstalled')
         )
-        $result.Audit = if ($good) { 'Verified' } else { 'NeedsReview' }
+        $result.SampleAudit = if ($good) { 'ChecksPassed' } else { 'NeedsReview' }
     }
     catch {
-        $result.Audit = 'UnreachableOrError'
+        $result.SampleAudit = 'UnreachableOrError'
         $result.Detail = $_.Exception.Message
     }
     finally {
