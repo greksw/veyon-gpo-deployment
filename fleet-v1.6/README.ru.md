@@ -45,3 +45,5 @@ Production-сценарий использовал закреплённые SHA2
 Полное описание: [RU](https://notes.shandrov.ru/ru/notes/windows/veyon-fleet-v16-controlled-migration/) / [EN](https://notes.shandrov.ru/notes/windows/veyon-fleet-v16-controlled-migration/).
 
 В примерах нет внутренних хостов, адресов, корпоративных SHA256 и секретов. Перед практическим использованием необходима проверка на тестовой VM.
+
+**Важно:** в примере `SampleAudit=ChecksPassed` означает прохождение только включённых в него проверок. Это **не эквивалент** production `Verified`, где дополнительно проверялись эффективная конфигурация Veyon и правила firewall. Путь `ExampleOrg\Veyon\Fleet-v1\state.json` демонстрационный; для собственной среды задавайте `-StateRelativePath` и не публикуйте внутренний путь.
