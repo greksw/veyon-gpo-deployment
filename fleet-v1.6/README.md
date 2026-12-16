@@ -47,3 +47,5 @@ Read the full [English article](https://notes.shandrov.ru/notes/windows/veyon-fl
 ### Limits
 
 Only example placeholders and Windows-standard registry class GUIDs are included. No real hostnames, AD identities, IP ranges, corporate package SHA256, tokens, or SYSVOL/NETLOGON URLs. Static review only: validate against a test VM before use.
+
+**Sample output semantics:** `SampleAudit=ChecksPassed` means only the predicates present in this standalone example passed. It is **not** interchangeable with production Fleet `Verified`: the example does not verify every application configuration and firewall predicate. Set `-StateRelativePath 'ExampleOrg\Veyon\Fleet-v1\state.json'` to the correct authorized non-sensitive relative path in your environment; `ExampleOrg` is a placeholder. Never publish the production path.
